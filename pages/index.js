@@ -762,7 +762,7 @@ export default function Home({ initialRegion = '', topPublishers = [] }) {
           <div className="mx-auto w-full max-w-4xl py-3 md:py-5">
             <div className="overflow-hidden rounded-xl border border-gray-800/60 bg-gray-900/20 shadow-2xl backdrop-blur-sm" style={{marginTop:10}}>
               <div className="p-6 sm:p-8 md:p-10">
-                <div className="border-b border-gray-800/60 bg-gray-900/30 pb-4 text-center md:pb-5">
+                <div className="border-b border-gray-800/60 bg-gray-900/30 text-center" style={{ paddingTop: '10px', paddingBottom: '26px' }}>
                   <h2 className="text-base font-semibold tracking-tight text-gray-100 md:text-lg" style={{ marginTop: '10px', marginBottom: '10px' }}>New & Trending Game Stats</h2>
                 </div>
                 <div className="grid grid-cols-1 gap-4 p-2.5 md:grid-cols-3" style={{padding: '15px'}}>
@@ -812,14 +812,12 @@ export default function Home({ initialRegion = '', topPublishers = [] }) {
           <section className="w-full flex justify-center px-8 pb-12 pt-8 md:px-10 md:pb-14 md:pt-10">
             <div className="mx-auto w-full max-w-4xl py-3 md:py-5">
               <div className="overflow-hidden rounded-xl border border-gray-800/60 bg-gray-900/20 shadow-2xl backdrop-blur-sm" style={{ marginTop: 10 }}>
-                <div className="px-6 pb-10 pt-8 sm:px-8 sm:pb-12 sm:pt-10 md:px-10 md:pb-14 md:pt-12">
-                  <div className="border-b border-gray-800/60 bg-gray-900/30 px-2 pb-6 pt-2 text-center md:pb-7">
-                    <h2 className="text-base font-semibold tracking-tight text-gray-100 md:text-lg" style={{ marginTop: '10px', marginBottom: '10px' }}>
-                      Top Steam publishers and franchises
-                    </h2>
+                <div className="p-6 sm:p-8 md:p-10">
+                  <div className="border-b border-gray-800/60 bg-gray-900/30 text-center" style={{ paddingTop: '10px', paddingBottom: '26px' }}>
+                    <h2 className="text-base font-semibold tracking-tight text-gray-100 md:text-lg" style={{ marginTop: '10px', marginBottom: '10px' }}>Top Steam publishers and franchises</h2>
                   </div>
 
-                  <div className="divide-y divide-gray-800/60" style={{ marginTop: '20px', marginBottom: '8px' }}>
+                  <div className="divide-y divide-gray-800/60" style={{ padding: '20px 8px' }}>
                     {topPublishers.map((publisher) => (
                       <div
                         key={`${publisher.rank}-${publisher.url || publisher.name}`}
@@ -842,17 +840,24 @@ export default function Home({ initialRegion = '', topPublishers = [] }) {
                             <span className="block truncate font-semibold text-white">{publisher.name}</span>
                           )}
                         </div>
-                        <div className="shrink-0 text-sm font-semibold tabular-nums text-cyan-300">
-                          {formatFollowers(publisher.followers)}
+                        <div className="shrink-0 text-right">
+                          <div className="text-[11px] tracking-wide text-gray-500">Steam followers</div>
+                          <div className="mt-1 text-sm font-semibold tabular-nums text-cyan-300">
+                            {formatFollowers(publisher.followers)}
+                          </div>
                         </div>
                       </div>
                     ))}
                   </div>
 
-                  <div className="mt-12 flex justify-center border-t border-gray-800/60 pt-12" style={{ marginBottom: '10px' }}>
+                  <div
+                    className="flex justify-center border-t border-gray-800/60"
+                    style={{ marginTop: '8px', paddingTop: '18px', paddingBottom: '10px' }}
+                  >
                     <a
                       href="/publishers"
-                      className="inline-flex items-center gap-2 rounded-lg border border-cyan-700/50 bg-cyan-900/20 px-6 py-3 text-sm font-semibold text-cyan-200 transition-all hover:border-cyan-600/60 hover:bg-cyan-900/35 hover:text-cyan-100"
+                      className="inline-flex items-center gap-2 rounded-lg border border-cyan-700/50 bg-cyan-900/20 text-sm font-semibold text-cyan-200 transition-all hover:border-cyan-600/60 hover:bg-cyan-900/35 hover:text-cyan-100"
+                      style={{ padding: '14px 28px' }}
                     >
                       See top 1,000 publishers
                       <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

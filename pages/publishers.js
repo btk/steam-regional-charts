@@ -102,12 +102,12 @@ export default function PublishersPage({ publishers }) {
 
                 <div className="mx-auto mb-12 mt-14 w-full max-w-5xl overflow-hidden rounded-xl border border-gray-800/60 bg-gray-900/30 pt-5 shadow-2xl backdrop-blur-sm md:mt-20 md:pt-6">
                   <div className="overflow-x-auto">
-                    <div className="min-w-[640px]">
+                    <div className="min-w-[720px]">
                       <div className="border-b border-gray-800/60 bg-gray-900/60 px-8 py-4 backdrop-blur md:px-6">
-                        <div className="grid grid-cols-[56px_minmax(160px,1.4fr)_100px_64px] gap-x-4 font-semibold text-xs text-gray-300 uppercase tracking-wider items-center">
+                        <div className="grid grid-cols-[56px_minmax(160px,1.4fr)_130px_64px] gap-x-4 font-semibold text-xs text-gray-300 uppercase tracking-wider items-center">
                           <div className="flex justify-center tabular-nums">Rank</div>
                           <div className="min-w-0">Publisher</div>
-                          <div className="w-full text-right">Followers</div>
+                          <div className="w-full text-right">Steam followers</div>
                           <div className="w-full text-center">Link</div>
                         </div>
                       </div>
@@ -118,7 +118,7 @@ export default function PublishersPage({ publishers }) {
                             key={`${publisher.rank}-${publisher.url || publisher.name}`}
                             className="px-8 py-4 transition-all duration-200 group hover:bg-gray-800/30 md:px-6"
                           >
-                            <div className="grid grid-cols-[56px_minmax(160px,1.4fr)_100px_64px] gap-x-4 items-center">
+                            <div className="grid grid-cols-[56px_minmax(160px,1.4fr)_130px_64px] gap-x-4 items-center">
                               <div className="flex justify-center">
                                 <div className="inline-flex size-8 items-center justify-center rounded-lg font-bold text-white text-sm tabular-nums bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 group-hover:border-gray-600">
                                   {publisher.rank}
