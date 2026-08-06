@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Head from 'next/head';
+import { formatFollowers } from '@/lib/formatFollowers';
+import { loadPublishersFromCsv } from '@/lib/publishers';
 
 const REGION_STORAGE_KEY = 'steampeek-selected-region';
 const TRACKED_GAMES_STORAGE_KEY = 'steampeek-tracked-games';
@@ -7,7 +9,7 @@ const DEFAULT_REGION = 'us';
 
 /* Locked table layout — keep `min-w-[970px]` and both `grid-cols-[…]` strings identical when editing. */
 
-export default function Home({ initialRegion = '' }) {
+export default function Home({ initialRegion = '', topPublishers = [] }) {
   const [games, setGames] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -806,6 +808,64 @@ export default function Home({ initialRegion = '' }) {
           </div>
         </section>
 
+        {topPublishers.length > 0 && (
+          <section className="w-full flex justify-center px-8 pb-12 pt-8 md:px-10 md:pb-14 md:pt-10">
+            <div className="mx-auto w-full max-w-4xl py-3 md:py-5">
+              <div className="overflow-hidden rounded-xl border border-gray-800/60 bg-gray-900/20 shadow-2xl backdrop-blur-sm" style={{ marginTop: 10 }}>
+                <div className="px-6 pb-10 pt-8 sm:px-8 sm:pb-12 sm:pt-10 md:px-10 md:pb-14 md:pt-12">
+                  <div className="border-b border-gray-800/60 bg-gray-900/30 px-2 pb-6 pt-2 text-center md:pb-7">
+                    <h2 className="text-base font-semibold tracking-tight text-gray-100 md:text-lg" style={{ marginTop: '10px', marginBottom: '10px' }}>
+                      Top Steam publishers and franchises
+                    </h2>
+                  </div>
+
+                  <div className="divide-y divide-gray-800/60" style={{ marginTop: '20px', marginBottom: '8px' }}>
+                    {topPublishers.map((publisher) => (
+                      <div
+                        key={`${publisher.rank}-${publisher.url || publisher.name}`}
+                        className="flex items-center gap-4 px-2 py-4 transition-colors hover:bg-gray-800/30 sm:px-4"
+                      >
+                        <div className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gradient-to-br from-gray-800 to-gray-900 text-sm font-bold tabular-nums text-white">
+                          {publisher.rank}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          {publisher.url ? (
+                            <a
+                              href={publisher.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block truncate font-semibold text-white transition-colors hover:text-blue-300"
+                            >
+                              {publisher.name}
+                            </a>
+                          ) : (
+                            <span className="block truncate font-semibold text-white">{publisher.name}</span>
+                          )}
+                        </div>
+                        <div className="shrink-0 text-sm font-semibold tabular-nums text-cyan-300">
+                          {formatFollowers(publisher.followers)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-12 flex justify-center border-t border-gray-800/60 pt-12" style={{ marginBottom: '10px' }}>
+                    <a
+                      href="/publishers"
+                      className="inline-flex items-center gap-2 rounded-lg border border-cyan-700/50 bg-cyan-900/20 px-6 py-3 text-sm font-semibold text-cyan-200 transition-all hover:border-cyan-600/60 hover:bg-cyan-900/35 hover:text-cyan-100"
+                    >
+                      See top 1,000 publishers
+                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Footer */}
         <footer className="bg-gradient-to-r from-gray-900/50 to-black border-t border-gray-800/60 py-12 mt-16" style={{ marginTop: '20px', paddingTop: '20px', paddingBottom: '30px' }}>
           <div className="w-full flex justify-center">
@@ -869,4 +929,14 @@ export default function Home({ initialRegion = '' }) {
     </div>
     </>
   );
+}
+
+export async function getStaticProps() {
+  const topPublishers = loadPublishersFromCsv().slice(0, 10);
+
+  return {
+    props: {
+      topPublishers,
+    },
+  };
 }
