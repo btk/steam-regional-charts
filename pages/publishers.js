@@ -1,8 +1,11 @@
 import Head from 'next/head';
+import TrackableRankBadge from '@/components/TrackableRankBadge';
 import { formatFollowers } from '@/lib/formatFollowers';
 import { loadPublishersFromCsv } from '@/lib/publishers';
+import { getPublisherTrackId, useTrackedPublishers } from '@/lib/useTrackedPublishers';
 
 export default function PublishersPage({ publishers }) {
+  const { trackedPublisherIds, toggleTrackedPublisher } = useTrackedPublishers();
   const seoTitle = 'steampeek — Top Steam publishers and franchises';
   const seoDescription =
     'Browse the top 1,000 Steam publishers and developer homes by follower count. Scraped from Steam\'s public creator directory.';
@@ -113,16 +116,27 @@ export default function PublishersPage({ publishers }) {
                       </div>
 
                       <div className="divide-y divide-gray-800/60">
-                        {publishers.map((publisher) => (
+                        {publishers.map((publisher) => {
+                          const publisherTrackId = getPublisherTrackId(publisher);
+                          const isTrackedPublisher = Boolean(
+                            publisherTrackId && trackedPublisherIds.includes(publisherTrackId)
+                          );
+
+                          return (
                           <div
                             key={`${publisher.rank}-${publisher.url || publisher.name}`}
-                            className="px-8 py-4 transition-all duration-200 group hover:bg-gray-800/30 md:px-6"
+                            className={`px-8 py-4 transition-all duration-200 group md:px-6 ${
+                              isTrackedPublisher ? 'bg-green-900/15 hover:bg-green-900/25' : 'hover:bg-gray-800/30'
+                            }`}
                           >
                             <div className="grid grid-cols-[56px_minmax(160px,1.4fr)_130px_64px] gap-x-4 items-center">
                               <div className="flex justify-center">
-                                <div className="inline-flex size-8 items-center justify-center rounded-lg font-bold text-white text-sm tabular-nums bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 group-hover:border-gray-600">
-                                  {publisher.rank}
-                                </div>
+                                <TrackableRankBadge
+                                  rank={publisher.rank}
+                                  isTracked={isTrackedPublisher}
+                                  disabled={!publisherTrackId}
+                                  onToggle={() => toggleTrackedPublisher(publisherTrackId)}
+                                />
                               </div>
 
                               <div className="min-w-0 pr-1">
@@ -156,7 +170,8 @@ export default function PublishersPage({ publishers }) {
                               </div>
                             </div>
                           </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
                   </div>

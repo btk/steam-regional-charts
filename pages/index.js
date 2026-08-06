@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import Head from 'next/head';
+import TrackableRankBadge from '@/components/TrackableRankBadge';
 import { formatFollowers } from '@/lib/formatFollowers';
 import { loadPublishersFromCsv } from '@/lib/publishers';
+import { getPublisherTrackId, useTrackedPublishers } from '@/lib/useTrackedPublishers';
 
 const REGION_STORAGE_KEY = 'steampeek-selected-region';
 const TRACKED_GAMES_STORAGE_KEY = 'steampeek-tracked-games';
@@ -17,6 +19,7 @@ export default function Home({ initialRegion = '', topPublishers = [] }) {
   const [availableRegions, setAvailableRegions] = useState([]);
   const [regionInfo, setRegionInfo] = useState(null);
   const [trackedGameIds, setTrackedGameIds] = useState([]);
+  const { trackedPublisherIds, toggleTrackedPublisher } = useTrackedPublishers();
   const typeaheadBufferRef = useRef('');
   const typeaheadTimerRef = useRef(null);
 
@@ -818,13 +821,26 @@ export default function Home({ initialRegion = '', topPublishers = [] }) {
                   </div>
 
                   <div className="divide-y divide-gray-800/60" style={{ padding: '20px 8px' }}>
-                    {topPublishers.map((publisher) => (
+                    {topPublishers.map((publisher) => {
+                      const publisherTrackId = getPublisherTrackId(publisher);
+                      const isTrackedPublisher = Boolean(
+                        publisherTrackId && trackedPublisherIds.includes(publisherTrackId)
+                      );
+
+                      return (
                       <div
                         key={`${publisher.rank}-${publisher.url || publisher.name}`}
-                        className="flex items-center gap-4 px-2 py-4 transition-colors hover:bg-gray-800/30 sm:px-4"
+                        className={`flex items-center gap-4 px-2 py-4 transition-colors group sm:px-4 ${
+                          isTrackedPublisher ? 'bg-green-900/15 hover:bg-green-900/25' : 'hover:bg-gray-800/30'
+                        }`}
                       >
-                        <div className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gradient-to-br from-gray-800 to-gray-900 text-sm font-bold tabular-nums text-white">
-                          {publisher.rank}
+                        <div className="shrink-0">
+                          <TrackableRankBadge
+                            rank={publisher.rank}
+                            isTracked={isTrackedPublisher}
+                            disabled={!publisherTrackId}
+                            onToggle={() => toggleTrackedPublisher(publisherTrackId)}
+                          />
                         </div>
                         <div className="min-w-0 flex-1">
                           {publisher.url ? (
@@ -847,7 +863,8 @@ export default function Home({ initialRegion = '', topPublishers = [] }) {
                           </div>
                         </div>
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
 
                   <div
