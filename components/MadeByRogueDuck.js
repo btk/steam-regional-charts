@@ -7,6 +7,7 @@ export default function MadeByRogueDuck() {
         target="_blank"
         rel="noopener"
         className="text-gray-300 underline decoration-gray-600 underline-offset-2 hover:text-white transition-colors"
+        style={{ color: '#e5e7eb' }}
       >
         Rogue Duck
       </a>

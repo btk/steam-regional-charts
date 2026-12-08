@@ -148,17 +148,6 @@ export default function PublishersPage({ publishers }) {
                                 <h3 className="font-semibold text-white text-base group-hover:text-blue-300 transition-colors truncate">
                                   {publisher.name}
                                 </h3>
-                                {isMaker && (
-                                  <a
-                                    href="https://rogueduck.net/"
-                                    target="_blank"
-                                    rel="noopener"
-                                    className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-amber-300 px-2.5 py-0.5 text-xs font-bold text-gray-950 shadow-[0_0_12px_rgba(252,211,77,0.55)] hover:bg-amber-200 transition-colors"
-                                  >
-                                    <span aria-hidden="true">👋</span>
-                                    Hey, this tool is made by this publisher!
-                                  </a>
-                                )}
                               </div>
 
                               <div className="w-full text-right">
@@ -185,6 +174,18 @@ export default function PublishersPage({ publishers }) {
                                 )}
                               </div>
                             </div>
+                            {isMaker && (
+                              <a
+                                href="https://rogueduck.net/"
+                                target="_blank"
+                                rel="noopener"
+                                className="sticky left-2 mt-3 flex w-[calc(100vw-5rem)] items-center justify-center gap-2 rounded-lg bg-amber-300 md:static md:w-auto px-4 py-2.5 text-center text-sm font-bold leading-snug text-black hover:bg-amber-200 transition-colors"
+                                style={{ color: '#111' }}
+                              >
+                                <span aria-hidden="true" className="text-base">👋</span>
+                                <span>Hey, this tool is made by this publisher! Say hi to Rogue Duck →</span>
+                              </a>
+                            )}
                           </div>
                           );
                         })}
