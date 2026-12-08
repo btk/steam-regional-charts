@@ -122,12 +122,16 @@ export default function PublishersPage({ publishers }) {
                           const isTrackedPublisher = Boolean(
                             publisherTrackId && trackedPublisherIds.includes(publisherTrackId)
                           );
+                          const isMaker = /\/(developer|publisher)\/rogueduck\/?$/i.test(publisher.url || '');
 
                           return (
                           <div
                             key={`${publisher.rank}-${publisher.url || publisher.name}`}
+                            id={isMaker ? 'rogue-duck' : undefined}
                             className={`px-8 py-4 transition-all duration-200 group md:px-6 ${
-                              isTrackedPublisher ? 'bg-green-900/15 hover:bg-green-900/25' : 'hover:bg-gray-800/30'
+                              isMaker
+                                ? 'bg-amber-400/10 hover:bg-amber-400/15 ring-1 ring-inset ring-amber-400/60'
+                                : isTrackedPublisher ? 'bg-green-900/15 hover:bg-green-900/25' : 'hover:bg-gray-800/30'
                             }`}
                           >
                             <div className="grid grid-cols-[56px_minmax(160px,1.4fr)_130px_64px] gap-x-4 items-center">
@@ -144,6 +148,17 @@ export default function PublishersPage({ publishers }) {
                                 <h3 className="font-semibold text-white text-base group-hover:text-blue-300 transition-colors truncate">
                                   {publisher.name}
                                 </h3>
+                                {isMaker && (
+                                  <a
+                                    href="https://rogueduck.net/"
+                                    target="_blank"
+                                    rel="noopener"
+                                    className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-amber-300 px-2.5 py-0.5 text-xs font-bold text-gray-950 shadow-[0_0_12px_rgba(252,211,77,0.55)] hover:bg-amber-200 transition-colors"
+                                  >
+                                    <span aria-hidden="true">👋</span>
+                                    Hey, this tool is made by this publisher!
+                                  </a>
+                                )}
                               </div>
 
                               <div className="w-full text-right">
