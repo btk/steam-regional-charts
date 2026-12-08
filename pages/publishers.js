@@ -3,6 +3,7 @@ import TrackableRankBadge from '@/components/TrackableRankBadge';
 import { formatFollowers } from '@/lib/formatFollowers';
 import { loadPublishersFromCsv } from '@/lib/publishers';
 import { getPublisherTrackId, useTrackedPublishers } from '@/lib/useTrackedPublishers';
+import MadeByRogueDuck from '@/components/MadeByRogueDuck';
 
 export default function PublishersPage({ publishers }) {
   const { trackedPublisherIds, toggleTrackedPublisher } = useTrackedPublishers();
@@ -191,6 +192,7 @@ export default function PublishersPage({ publishers }) {
                 <p className="text-gray-600 text-xs max-w-lg mx-auto">
                   This service is not affiliated with Valve Corporation or Steam. All names and trademarks belong to their respective owners.
                 </p>
+                <MadeByRogueDuck />
               </div>
             </div>
           </div>

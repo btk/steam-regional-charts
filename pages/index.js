@@ -4,6 +4,7 @@ import TrackableRankBadge from '@/components/TrackableRankBadge';
 import { formatFollowers } from '@/lib/formatFollowers';
 import { loadPublishersFromCsv } from '@/lib/publishers';
 import { getPublisherTrackId, useTrackedPublishers } from '@/lib/useTrackedPublishers';
+import MadeByRogueDuck from '@/components/MadeByRogueDuck';
 
 const REGION_STORAGE_KEY = 'steampeek-selected-region';
 const TRACKED_GAMES_STORAGE_KEY = 'steampeek-tracked-games';
@@ -944,6 +945,7 @@ export default function Home({ initialRegion = '', topPublishers = [] }) {
                 <p className="text-gray-600 text-xs max-w-lg mx-auto">
                   This service is not affiliated with Valve Corporation or Steam. All game titles, images, and trademarks belong to their respective owners.
                 </p>
+                <MadeByRogueDuck />
               </div>
             </div>
           </div>
